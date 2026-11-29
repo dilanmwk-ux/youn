@@ -28,7 +28,11 @@
   if (reduce || !('IntersectionObserver' in window)) return;
   var sel = [
     '.sec .sec-h > *', '.sec .st', '.sec .fc', '.sec .use-card',
-    '.sec .privacy-note', '.sec .fq', '.sec .cta-band'
+    '.sec .privacy-note', '.sec .fq', '.sec .cta-band',
+    /* docs */
+    '.page > h2', '.page > h3', '.page > .tw', '.page > pre', '.page > .docs-key',
+    /* login: ringkasan pengelola */
+    '#db .cd', '#db h2'
   ].join(',');
   var items = Array.prototype.slice.call(document.querySelectorAll(sel));
   if (!items.length) return;
