@@ -546,3 +546,9 @@ html.mo .rv.in{opacity:1;transform:none}
   html.mo .rv{opacity:1!important;transform:none!important}
   .site-head::after{display:none}
 }
+
+/* Docs & login: judul dan kartu masuk saat halaman dibuka */
+.page>h1,.page>h1+p,.row.sb{animation:rise .7s var(--ease-out) backwards}
+.page>h1+p{animation-delay:.1s}
+.lgin-card.login{animation:rise .75s var(--ease-out) backwards}
+.lgin-card.login .lgin-ico{animation:popNum .65s var(--ease-spring) .25s backwards}
