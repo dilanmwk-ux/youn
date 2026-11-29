@@ -1,4 +1,3 @@
-
 :root{
   color-scheme:light;
   --bg:#efe9dc;--panel:#f8f4ea;--raise:#e6dfce;--raise2:#d6cdb6;--field:#fffdf6;
@@ -498,3 +497,52 @@ th{font:600 11px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var
 .cap-alt{width:100%;margin-top:10px}
 @media (max-width:400px){.cap #cfBox{transform:scale(.88);transform-origin:center top;margin-bottom:-8px}}
 
+
+/* ---------- Motion: masuk halaman, muncul saat digulir ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes stampIn{0%{opacity:0;transform:scale(1.7) rotate(-36deg)}58%{opacity:.88;transform:scale(.93) rotate(-11deg)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes popNum{0%{opacity:0;transform:translateY(8px) scale(.7)}60%{opacity:1;transform:scale(1.08)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* Hero: tulisan naik berurutan, cap pos "distempel" */
+.intro .kicker,.intro h1,.intro .lead{animation:rise .7s var(--ease-out) backwards}
+.intro .kicker{animation-delay:.04s}
+.intro h1{animation-delay:.13s}
+.intro .lead{animation-delay:.23s}
+.intro .kicker::before{transform-origin:left;animation:grow .6s var(--ease-out) .15s backwards}
+.intro .postmark{animation:stampIn .85s var(--ease-spring) .38s backwards}
+.ws{animation:rise .8s var(--ease-out) .3s backwards}
+.empty svg{animation:floaty 3.6s ease-in-out infinite}
+
+/* Header: garis kemajuan gulir + bayangan tipis setelah digulir */
+.site-head{transition:box-shadow .3s var(--ease-out)}
+.site-head.stuck{box-shadow:0 3px 0 -1px var(--line2)}
+.site-head::after{content:"";position:absolute;left:0;right:0;bottom:-1.5px;height:3px;background:var(--acc);transform:scaleX(var(--p,0));transform-origin:left;pointer-events:none}
+
+/* Muncul saat digulir (kelas .mo dipasang motion.js; tanpa JS semuanya tetap terlihat) */
+html.mo .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i,0) * 70ms)}
+html.mo .rv.in{opacity:1;transform:none}
+.st.in .sn{animation:popNum .65s var(--ease-spring) calc(var(--i,0) * 70ms + .15s) backwards}
+.cta-band.in .cta-code{animation:wipe 1.1s var(--ease-out) .3s backwards}
+
+/* FAQ: isi membuka dan menutup halus */
+@supports selector(::details-content){
+  .fq{interpolate-size:allow-keywords}
+  .fq::details-content{block-size:0;overflow:hidden;opacity:0;transition:block-size .4s var(--ease-out),opacity .3s,content-visibility .4s allow-discrete}
+  .fq[open]::details-content{block-size:auto;opacity:1}
+}
+
+/* Hover (hanya perangkat dengan kursor) */
+@media (hover:hover){
+  .fc::before{transition:transform .3s var(--ease-spring)}
+  .fc:hover::before{transform:translateX(6px)}
+  .use-card h4{transition:transform .3s var(--ease-out),color .2s}
+  .use-card:hover h4{transform:translateX(6px);color:var(--acc)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html.mo .rv{opacity:1!important;transform:none!important}
+  .site-head::after{display:none}
+}
