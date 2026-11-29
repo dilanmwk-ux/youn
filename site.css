@@ -1,5 +1,4 @@
-/* TempMail — identitas "ruang pos": kertas hangat, tinta hitam, satu warna stempel.
-   Terang secara bawaan, gelap mengikuti pengaturan perangkat (theme.js). */
+
 :root{
   color-scheme:light;
   --bg:#efe9dc;--panel:#f8f4ea;--raise:#e6dfce;--raise2:#d6cdb6;--field:#fffdf6;
@@ -372,11 +371,7 @@ th{font:600 11px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var
 .dr-nav a[aria-current=page] svg{color:var(--bg)}
 .dr-nav a:hover svg,.dr-link:hover svg{color:var(--acc)}
 .dr-nav a:active,.dr-link:active{transform:scale(.98);transition-duration:.07s}
-.dr-dev{display:flex;align-items:center;gap:12px;padding:12px 10px 2px;border-top:1px dashed var(--line2)}
-.dr-avatar{flex:none;width:42px;height:42px;border-radius:3px;object-fit:cover;background:var(--raise2);border:1.5px solid var(--edge)}
-.dr-name{font:800 16px var(--f);letter-spacing:-.02em}
-.dr-role{margin-left:6px;padding:2px 7px;vertical-align:2px;font:600 10.5px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--acc-ink);background:var(--acc);border-radius:2px}
-.dr.open .dr-nav a,.dr.open .dr-sec,.dr.open .dr-dev{animation:drawerItem .45s var(--ease-out) both}
+.dr.open .dr-nav a,.dr.open .dr-sec{animation:drawerItem .45s var(--ease-out) both}
 .dr.open .dr-nav a:nth-child(1){animation-delay:.08s}
 .dr.open .dr-nav a:nth-child(2){animation-delay:.12s}
 .dr.open .dr-nav a:nth-child(3){animation-delay:.16s}
@@ -489,10 +484,6 @@ th{font:600 11px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var
 .seg{margin:0;padding:3px}
 .seg button{padding:6px 6px;font-size:12.5px;gap:6px}
 .lang-opt .flag{width:18px;height:12px}
-.dr-dev{order:4;gap:8px;margin-top:8px;padding:8px 10px 2px;border-top:1px dashed var(--line2)}
-.dr-avatar{width:24px;height:24px}
-.dr-name{font-size:13px}
-.dr-role{font-size:9px;padding:2px 5px}
 
 /* ---------- Captcha di halaman login ---------- */
 .cap{margin-top:16px}
@@ -507,14 +498,3 @@ th{font:600 11px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var
 .cap-alt{width:100%;margin-top:10px}
 @media (max-width:400px){.cap #cfBox{transform:scale(.88);transform-origin:center top;margin-bottom:-8px}}
 
-/* ---------- Menu: Tentang (isi: developer, email, telegram) ---------- */
-.dr-abt{width:100%;border:0;background:transparent;text-align:left;cursor:pointer}
-.dr-abt span{flex:1}
-.dr-abt .dr-chev{width:16px;height:16px;margin-left:auto;transition:transform .3s var(--ease-spring)}
-.dr-abt[aria-expanded=true] .dr-chev{transform:rotate(180deg)}
-.dr-abt[aria-expanded=true]{background:var(--raise)}
-.dr-abt-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease-out)}
-.dr-abt-body>div{min-height:0;overflow:hidden;visibility:hidden;display:flex;flex-direction:column;gap:2px;margin-left:19px;padding-left:10px;border-left:1.5px dashed var(--line2);transition:visibility 0s .3s}
-.dr-abt-body.open{grid-template-rows:1fr}
-.dr-abt-body.open>div{visibility:visible;transition-delay:0s}
-.dr-abt-body .dr-dev{border-top:0;padding:10px 10px 6px}
