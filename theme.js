@@ -1,7 +1,7 @@
 (function () {
   var d = document.documentElement;
   var mq = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
-  var COLORS = { light: '#efe9dc', dark: '#13110e' };
+  var COLORS = { light: '#dbe4ff', dark: '#1c1a29' };
   try { localStorage.removeItem('tm_theme'); } catch (e) {}
   function apply() {
     var t = mq && mq.matches ? 'dark' : 'light';
